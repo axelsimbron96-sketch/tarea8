@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Trabajadores | GRUPOJAVAL</title>
+</head>
+<body>
+  <h1>Trabajadores de GRUPOJAVAL</h1>
+  <p id="estado" role="status">Cargando trabajadores…</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>DNI</th>
+        <th>Apellidos</th>
+        <th>Nombres</th>
+      </tr>
+    </thead>
+    <tbody id="trabajadores"></tbody>
+  </table>
+
+  <script type="module">
+    const estado = document.querySelector('#estado');
+    const tabla = document.querySelector('#trabajadores');
+
+    try {
+      const respuesta = await fetch('/api/trabajadores');
+      if (!respuesta.ok) throw new Error('Error al consultar el padrón');
+
+      const trabajadores = await respuesta.json();
+
+      for (const trabajador of trabajadores) {
+        const fila = tabla.insertRow();
+
+        for (const campo of ['id', 'dni', 'apellidos', 'nombres']) {
+          fila.insertCell().textContent = trabajador[campo];
+        }
+      }
+
+      estado.textContent = `${trabajadores.length} trabajadores registrados`;
+    } catch (error) {
+      estado.textContent = 'No se pudo cargar la lista. Revisa que el backend siga abierto.';
+      console.error(error);
+    }
+  </script>
+</body>
+</html> 
