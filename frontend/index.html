@@ -2,47 +2,68 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Trabajadores | GRUPOJAVAL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal de sufragio de GRUPOJAVAL">
+  <title>Portal electoral | GRUPOJAVAL</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <h1>Trabajadores de GRUPOJAVAL</h1>
-  <p id="estado" role="status">Cargando trabajadores…</p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>DNI</th>
-        <th>Apellidos</th>
-        <th>Nombres</th>
-      </tr>
-    </thead>
-    <tbody id="trabajadores"></tbody>
-  </table>
-
-  <script type="module">
-    const estado = document.querySelector('#estado');
-    const tabla = document.querySelector('#trabajadores');
-
-    try {
-      const respuesta = await fetch('/api/trabajadores');
-      if (!respuesta.ok) throw new Error('Error al consultar el padrón');
-
-      const trabajadores = await respuesta.json();
-
-      for (const trabajador of trabajadores) {
-        const fila = tabla.insertRow();
-
-        for (const campo of ['id', 'dni', 'apellidos', 'nombres']) {
-          fila.insertCell().textContent = trabajador[campo];
-        }
-      }
-
-      estado.textContent = `${trabajadores.length} trabajadores registrados`;
-    } catch (error) {
-      estado.textContent = 'No se pudo cargar la lista. Revisa que el backend siga abierto.';
-      console.error(error);
-    }
-  </script>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="#home"><span class="mark" aria-hidden="true">✓</span> GRUPOJAVAL</a>
+      <nav aria-label="Navegación principal">
+        <a href="#home">Home</a><a href="#trabajadores">Trabajadores</a><a href="#equipos">Equipos</a><a href="#sufragio">Sufragio</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="layout"></main>
+  <template id="trabajador-form">
+    <form class="form">
+      <div class="fields">
+        <label>DNI<input name="dni" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required></label>
+        <label>Fecha de nacimiento<input type="date" name="fechanacimiento" required></label>
+        <label>Apellidos<input name="apellidos" maxlength="100" required></label>
+        <label>Nombres<input name="nombres" maxlength="100" required></label>
+        <label>Género<select name="genero" required>
+          <option value="">Seleccionar</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>Prefiero no indicar</option>
+        </select></label>
+        <label>Tipo de contrato<select name="tipocontrato" required>
+          <option value="">Seleccionar</option><option value="directo">Directo</option><option value="tercero">Tercero</option>
+        </select></label>
+      </div>
+      <p class="feedback" role="status"></p>
+      <button type="submit">Guardar trabajador</button>
+      <button type="button" class="secondary" data-cancel>Cancelar</button>
+    </form>
+  </template>
+  <template id="proceso-form">
+    <form class="form">
+      <div class="fields">
+        <label>Nombre del proceso<input name="nombre" maxlength="150" required></label>
+        <label>Periodo de representación<input name="periodo" maxlength="60" placeholder="2027-I" required></label>
+        <label class="span">Objetivo<textarea name="objetivo" maxlength="600" required></textarea></label>
+        <label>Fecha de elección<input type="date" name="fecha" required></label>
+        <div class="fields">
+          <label>Desde<input type="time" name="inicio" required></label>
+          <label>Hasta<input type="time" name="fin" required></label>
+        </div>
+      </div>
+      <div data-equipos></div>
+      <button type="button" class="secondary" data-agregar>Agregar candidato</button>
+      <p class="feedback" role="status"></p>
+      <button type="submit">Crear proceso</button>
+      <button type="button" class="secondary" data-cancel>Cancelar</button>
+    </form>
+  </template>
+  <template id="candidato-form">
+    <fieldset class="fields">
+      <legend>Candidato</legend>
+      <label>Nombre<input name="nombre" maxlength="150" required></label>
+      <label>Eslogan<input name="slogan" maxlength="150" required></label>
+      <label class="span">Propuestas, una por línea<textarea name="propuestas" rows="3" required></textarea></label>
+      <button type="button" class="secondary" data-quitar>Quitar candidato</button>
+    </fieldset>
+  </template>
 </body>
-</html> 
+</html>

@@ -2,13 +2,18 @@
   "name": "tarea_08",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev:frontend": "pnpm --dir frontend dev"
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "node backend/server.mjs",
+    "dev:backend": "npm --prefix backend run dev",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "db:seed": "npm --prefix backend run db:seed"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  }
 }
